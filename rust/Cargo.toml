@@ -1,0 +1,60 @@
+[package]
+name = "noobs-linux"
+version = "0.1.0"
+edition = "2024"
+description = "NoOBS para Linux: gravador de tela (X11 + PulseAudio/PipeWire + FFmpeg) com interface no Aylis"
+license = "MIT"
+publish = false
+
+[lib]
+name = "noobs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "noobs-linux"
+path = "src/main.rs"
+
+# O Aylis fica em `.aylis/sdk` (um link para a instalação do Aylis desta máquina, fora do
+# git; a IDE cria ao abrir o projeto).
+[dependencies]
+aylis = { path = "../.aylis/sdk/crates/aylis", default-features = false, features = ["media", "ui"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+x11rb = { version = "0.13", features = ["randr"] }
+
+[features]
+# Ligada pela IDE ao executar: o canal com a IDE (inspetor, hot reload).
+dev = ["aylis/dev"]
+
+[build-dependencies]
+aylis-build = { path = "../.aylis/sdk/crates/aylis-build" }
+
+# aylis:render: o renderizador de cada plataforma (Projeto → Opções; a IDE reescreve este bloco)
+# Windows: Direct2D
+[target.'cfg(windows)'.dependencies]
+aylis = { path = "../.aylis/sdk/crates/aylis", default-features = false, features = ["d2d"] }
+
+# Linux: Automático (Skia GPU, senão CPU)
+[target.'cfg(target_os = "linux")'.dependencies]
+aylis = { path = "../.aylis/sdk/crates/aylis", default-features = false, features = ["skia-gpu", "skia-cpu"] }
+
+# macOS: Automático (Skia GPU, senão CPU)
+[target.'cfg(target_os = "macos")'.dependencies]
+aylis = { path = "../.aylis/sdk/crates/aylis", default-features = false, features = ["skia-gpu", "skia-cpu"] }
+
+# Android: Automático (Skia GPU, senão CPU)
+[target.'cfg(target_os = "android")'.dependencies]
+aylis = { path = "../.aylis/sdk/crates/aylis", default-features = false, features = ["skia-gpu", "skia-cpu"] }
+
+# iOS: Skia CPU
+[target.'cfg(target_os = "ios")'.dependencies]
+aylis = { path = "../.aylis/sdk/crates/aylis", default-features = false, features = ["skia-cpu"] }
+
+# aylis:render-end
+
+# O Aylis e as outras dependências otimizados mesmo no modo de depuração: a rolagem e as
+# animações acompanham o monitor. O código do app continua depurável.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

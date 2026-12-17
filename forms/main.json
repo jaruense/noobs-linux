@@ -1,0 +1,659 @@
+{
+  "aylis": 1,
+  "root": {
+    "class": "Form",
+    "name": "frmMain",
+    "caption": "NoOBS",
+    "on_window_created": "main_window_created",
+    "on_close_query": "close_query",
+    "width": 1600,
+    "height": 900,
+    "children": [
+      {
+        "class": "Panel",
+        "name": "pnlSources",
+        "width": 400,
+        "align": "left",
+        "style": "column",
+        "children": [
+          {
+            "class": "Rectangle",
+            "name": "lnSourcesEdge",
+            "width": 1,
+            "align": "right",
+            "style": "edge"
+          },
+          {
+            "class": "Panel",
+            "name": "pnlRecordCard",
+            "height": 286,
+            "align": "top",
+            "margins": [
+              13,
+              15,
+              13,
+              14
+            ],
+            "padding": [
+              14,
+              14,
+              14,
+              10
+            ],
+            "style": "card",
+            "children": [
+              {
+                "class": "Layout",
+                "name": "lyCardHeader",
+                "height": 28,
+                "align": "top",
+                "children": [
+                  {
+                    "class": "Circle",
+                    "name": "dotStatus",
+                    "fill": "green",
+                    "stroke_width": 0,
+                    "width": 8,
+                    "height": 8,
+                    "align": "left",
+                    "margins": [
+                      0,
+                      10,
+                      9,
+                      10
+                    ]
+                  },
+                  {
+                    "class": "Button",
+                    "name": "btnSettings",
+                    "icon": "settings",
+                    "icon_size": 16,
+                    "width": 28,
+                    "align": "right",
+                    "style": "tool",
+                    "hint": "Configurações",
+                    "on_click": "settings_click"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblStatus",
+                    "text": "Pronto para gravar",
+                    "letter_spacing": 1.8,
+                    "text_case": "upper",
+                    "align": "client",
+                    "style": "status"
+                  }
+                ]
+              },
+              {
+                "class": "FlowLayout",
+                "name": "lyTimer",
+                "gap": 1,
+                "h_align": "center",
+                "height": 38,
+                "align": "top",
+                "margins": [
+                  0,
+                  11,
+                  0,
+                  0
+                ],
+                "children": [
+                  {
+                    "class": "Label",
+                    "name": "lblTimer",
+                    "text": "00:00:00",
+                    "h_align": "trailing",
+                    "v_align": "trailing",
+                    "width": 190,
+                    "height": 38,
+                    "style": "timer"
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblTimerMs",
+                    "text": ".00",
+                    "v_align": "trailing",
+                    "width": 40,
+                    "height": 34,
+                    "style": "timer_ms"
+                  }
+                ]
+              },
+              {
+                "class": "Label",
+                "name": "lblSize",
+                "h_align": "center",
+                "height": 13,
+                "align": "top",
+                "margins": [
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "style": "size"
+              },
+              {
+                "class": "FlowLayout",
+                "name": "lyRecord",
+                "h_align": "center",
+                "height": 72,
+                "align": "top",
+                "margins": [
+                  0,
+                  6,
+                  0,
+                  0
+                ],
+                "children": [
+                  {
+                    "class": "RecordButton",
+                    "name": "btnRecord",
+                    "on_click": "record_click"
+                  }
+                ]
+              },
+              {
+                "class": "Label",
+                "name": "lblRecordAction",
+                "text": "Iniciar gravação",
+                "h_align": "center",
+                "letter_spacing": 2.4,
+                "text_case": "upper",
+                "height": 15,
+                "align": "top",
+                "margins": [
+                  0,
+                  12,
+                  0,
+                  0
+                ],
+                "style": "action"
+              },
+              {
+                "class": "Rectangle",
+                "name": "lnCard",
+                "height": 1,
+                "align": "top",
+                "margins": [
+                  -6,
+                  13,
+                  -6,
+                  0
+                ],
+                "style": "sep"
+              },
+              {
+                "class": "Panel",
+                "name": "pnlPause",
+                "height": 49,
+                "align": "top",
+                "margins": [
+                  -6,
+                  0
+                ],
+                "padding": [
+                  10,
+                  7,
+                  6,
+                  7
+                ],
+                "cursor": "pointer",
+                "style": "flat",
+                "on_click": "pause_click",
+                "children": [
+                  {
+                    "class": "Button",
+                    "name": "btnPause",
+                    "icon": "pause",
+                    "icon_size": 14,
+                    "width": 28,
+                    "align": "right",
+                    "margins": [
+                      6,
+                      3,
+                      0,
+                      4
+                    ],
+                    "style": "tool",
+                    "on_click": "pause_click",
+                    "hint": "Pausar e retomar (o vídeo sai inteiro, sem o trecho pausado)"
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "lyReplayText",
+                    "align": "client",
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblPause",
+                        "text": "Pausar",
+                        "height": 18,
+                        "align": "top",
+                        "style": "row"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblPauseStatus",
+                        "text": "Retoma no mesmo arquivo",
+                        "height": 16,
+                        "align": "top",
+                        "style": "sub"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "Rectangle",
+            "name": "lnSources",
+            "height": 1,
+            "align": "top",
+            "style": "sep"
+          },
+          {
+            "class": "Panel",
+            "name": "pnlLegend",
+            "height": 0,
+            "align": "bottom",
+            "padding": [
+              12,
+              0,
+              12,
+              18
+            ],
+            "style": "column",
+            "children": [
+              {
+                "class": "Rectangle",
+                "name": "lnLegend",
+                "height": 1,
+                "align": "top",
+                "style": "sep"
+              },
+              {
+                "class": "Layout",
+                "name": "lyLegendTitle",
+                "height": 13,
+                "align": "top",
+                "margins": [
+                  6,
+                  14,
+                  6,
+                  8
+                ],
+                "children": [
+                  {
+                    "class": "Label",
+                    "name": "lblLegendTitle",
+                    "text": "Faixas de áudio",
+                    "letter_spacing": 1,
+                    "text_case": "upper",
+                    "align": "client",
+                    "style": "section"
+                  }
+                ]
+              },
+              {
+                "class": "Layout",
+                "name": "lyLegend",
+                "align": "client"
+              }
+            ]
+          },
+          {
+            "class": "ScrollBox",
+            "name": "scrSources",
+            "align": "client",
+            "padding": 0,
+            "children": [
+              {
+                "class": "Layout",
+                "name": "lySources",
+                "height": 400,
+                "align": "top",
+                "children": [
+                  {
+                    "class": "Layout",
+                    "name": "lyMicsTitle",
+                    "height": 15,
+                    "align": "top",
+                    "margins": [
+                      18,
+                      14,
+                      18,
+                      6
+                    ],
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblMicsCount",
+                        "text": "— / —",
+                        "h_align": "trailing",
+                        "width": 60,
+                        "align": "right",
+                        "style": "count"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblMicsTitle",
+                        "text": "Microfones",
+                        "letter_spacing": 1,
+                        "text_case": "upper",
+                        "align": "client",
+                        "style": "section"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "lyMics",
+                    "height": 0,
+                    "align": "top",
+                    "margins": [
+                      12,
+                      0
+                    ]
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "lySpeakersTitle",
+                    "height": 15,
+                    "align": "top",
+                    "margins": [
+                      18,
+                      18,
+                      18,
+                      6
+                    ],
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblSpeakersCount",
+                        "text": "— / —",
+                        "h_align": "trailing",
+                        "width": 60,
+                        "align": "right",
+                        "style": "count"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblSpeakersTitle",
+                        "text": "Alto-falantes",
+                        "letter_spacing": 1,
+                        "text_case": "upper",
+                        "align": "client",
+                        "style": "section"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "lySpeakers",
+                    "height": 0,
+                    "align": "top",
+                    "margins": [
+                      12,
+                      0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "Panel",
+        "name": "pnlRecordings",
+        "align": "client",
+        "style": "pane",
+        "children": [
+          {
+            "class": "ScrollBox",
+            "name": "scrRecordings",
+            "align": "client",
+            "children": [
+              {
+                "class": "Layout",
+                "name": "lyDisplays",
+                "height": 293,
+                "align": "top",
+                "padding": [
+                  22,
+                  14,
+                  22,
+                  0
+                ],
+                "children": [
+                  {
+                    "class": "Layout",
+                    "name": "lyDisplaysTitle",
+                    "height": 21,
+                    "align": "top",
+                    "children": [
+                      {
+                        "class": "Label",
+                        "name": "lblScreens",
+                        "text": "Telas",
+                        "v_align": "trailing",
+                        "width": 50,
+                        "align": "left",
+                        "style": "h2"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblScreensCount",
+                        "text": "— / —",
+                        "h_align": "trailing",
+                        "width": 60,
+                        "align": "right",
+                        "style": "count"
+                      },
+                      {
+                        "class": "Label",
+                        "name": "lblScreensMeta",
+                        "v_align": "trailing",
+                        "align": "client",
+                        "margins": [
+                          8,
+                          0,
+                          0,
+                          2
+                        ],
+                        "style": "meta"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "ScreenLayout",
+                    "name": "scrDisplays",
+                    "align": "top",
+                    "margins": [
+                      0,
+                      8,
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "class": "Layout",
+                "name": "lyLibrary",
+                "height": 400,
+                "align": "top",
+                "padding": [
+                  22,
+                  20,
+                  22,
+                  30
+                ],
+                "hit_test": true,
+                "on_resize": "library_resize",
+                "children": [
+                  {
+                    "class": "FlowLayout",
+                    "name": "flowLibHead",
+                    "gap": 16,
+                    "line_gap": 10,
+                    "v_align": "center",
+                    "left": 8,
+                    "top": 8,
+                    "height": 30,
+                    "align": "top",
+                    "hit_test": false,
+                    "children": [
+                      {
+                        "class": "Layout",
+                        "name": "lyLibHeader",
+                        "width": 400,
+                        "height": 22,
+                        "children": [
+                          {
+                            "class": "Label",
+                            "name": "lblRecordings",
+                            "text": "Gravações",
+                            "v_align": "trailing",
+                            "width": 110,
+                            "align": "left",
+                            "style": "h2"
+                          },
+                          {
+                            "class": "Label",
+                            "name": "lblLibMeta",
+                            "v_align": "trailing",
+                            "align": "client",
+                            "margins": [
+                              8,
+                              0,
+                              0,
+                              2
+                            ],
+                            "style": "meta"
+                          }
+                        ]
+                      },
+                      {
+                        "class": "Layout",
+                        "name": "lyLibTools",
+                        "width": 310,
+                        "height": 30,
+                        "children": [
+                          {
+                            "class": "Edit",
+                            "name": "edLibSearch",
+                            "placeholder": "Buscar...",
+                            "on_change": "library_search",
+                            "width": 220,
+                            "align": "left",
+                            "style": "search"
+                          },
+                          {
+                            "class": "Button",
+                            "name": "btnLibOpenDir",
+                            "icon": "lib-folder",
+                            "icon_size": 16,
+                            "width": 30,
+                            "align": "left",
+                            "margins": [
+                              8,
+                              0,
+                              0,
+                              0
+                            ],
+                            "style": "tool",
+                            "on_click": "library_open_dir",
+                            "hint": "Abrir a pasta das gravações"
+                          },
+                          {
+                            "class": "Button",
+                            "name": "btnLibDelete",
+                            "icon": "lib-trash",
+                            "icon_size": 16,
+                            "width": 30,
+                            "align": "left",
+                            "margins": [
+                              8,
+                              0,
+                              0,
+                              0
+                            ],
+                            "style": "tool",
+                            "on_click": "library_delete",
+                            "hint": "Mandar as selecionadas para a lixeira"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "class": "Label",
+                    "name": "lblLibEmpty",
+                    "h_align": "center",
+                    "height": 60,
+                    "align": "top",
+                    "visible": false,
+                    "style": "body"
+                  },
+                  {
+                    "class": "Layout",
+                    "name": "lyLibContent",
+                    "height": 0,
+                    "align": "top",
+                    "hit_test": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "PopupMenu",
+        "name": "pmLibRecording",
+        "children": [
+          {
+            "class": "MenuItem",
+            "name": "miRecOpen",
+            "text": "Abrir",
+            "on_click": "library_menu"
+          },
+          {
+            "class": "MenuItem",
+            "name": "miRecReveal",
+            "text": "Abrir local do arquivo",
+            "on_click": "library_menu"
+          },
+          {
+            "class": "MenuItem",
+            "name": "miRecSep",
+            "text": "-"
+          },
+          {
+            "class": "MenuItem",
+            "name": "miRecDelete",
+            "text": "Excluir",
+            "danger": true,
+            "on_click": "library_menu"
+          }
+        ]
+      },
+      {
+        "class": "ToastStack",
+        "name": "tstMain",
+        "left": 1204,
+        "top": 64,
+        "height": 820,
+        "anchors": [
+          "top",
+          "right",
+          "bottom"
+        ]
+      }
+    ]
+  }
+}

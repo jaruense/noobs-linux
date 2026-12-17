@@ -1,0 +1,214 @@
+{
+  "revisions": {
+    "frmMain.close_query": 1
+  },
+  "languages": {
+    "rust": {
+      "bindings": {
+        "frmMain/btnLibDelete.on_click": "library_delete",
+        "frmMain/btnLibOpenDir.on_click": "library_open_dir",
+        "frmMain/btnPause.on_click": "pause_click",
+        "frmMain/btnRecord.on_click": "record_click",
+        "frmMain/btnSettings.on_click": "settings_click",
+        "frmMain/edLibSearch.on_change": "library_search",
+        "frmMain/frmMain.on_close_query": "close_query",
+        "frmMain/frmMain.on_window_created": "main_window_created",
+        "frmMain/lyLibrary.on_resize": "library_resize",
+        "frmMain/miRecDelete.on_click": "library_menu",
+        "frmMain/miRecOpen.on_click": "library_menu",
+        "frmMain/miRecReveal.on_click": "library_menu",
+        "frmMain/pnlPause.on_click": "pause_click",
+        "frmPlayer/btnReveal.on_click": "reveal_click",
+        "frmPlayer/frmPlayer.on_close": "player_close",
+        "frmPlayer/vidPlayer.on_error": "player_error",
+        "frmSettings/btnCancel.on_click": "cancel_click",
+        "frmSettings/btnRecordDir.on_click": "record_dir_click",
+        "frmSettings/btnSave.on_click": "save_click",
+        "frmSettings/frmSettings.on_show": "settings_show"
+      },
+      "handlers": {
+        "frmMain.close_query": {
+          "hash": "v2:714d1d87248c09d6",
+          "seen": 1
+        },
+        "frmMain.library_delete": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmMain.library_menu": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmMain.library_open_dir": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmMain.library_resize": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmMain.library_search": {
+          "hash": "v2:5ce21ce49b938ae4",
+          "seen": 0
+        },
+        "frmMain.main_window_created": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmMain.pause_click": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmMain.record_click": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmMain.settings_click": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmPlayer.player_close": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmPlayer.player_error": {
+          "hash": "v2:5ce21ce49b938ae4",
+          "seen": 0
+        },
+        "frmPlayer.reveal_click": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmSettings.cancel_click": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmSettings.record_dir_click": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmSettings.save_click": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        },
+        "frmSettings.settings_show": {
+          "hash": "v2:bb34aa548afcaeb1",
+          "seen": 0
+        }
+      }
+    }
+  },
+  "components": [
+    "btnCancel",
+    "btnLibDelete",
+    "btnLibOpenDir",
+    "btnPause",
+    "btnRecord",
+    "btnRecordDir",
+    "btnReveal",
+    "btnSave",
+    "btnSettings",
+    "cbFps",
+    "cbQuality",
+    "cbTheme",
+    "chkAll",
+    "dlgRecordDir",
+    "dotDefault",
+    "dotStatus",
+    "edLibSearch",
+    "edtRecordDir",
+    "flowCards",
+    "flowLibHead",
+    "fraLegendRow",
+    "fraLibGroup",
+    "fraRecCard",
+    "fraSourceRow",
+    "frmMain",
+    "frmPlayer",
+    "frmSettings",
+    "icoBtMic",
+    "icoBtSpeaker",
+    "lblFps",
+    "lblLegendTitle",
+    "lblLibEmpty",
+    "lblLibMeta",
+    "lblMicsCount",
+    "lblMicsTitle",
+    "lblName",
+    "lblPause",
+    "lblPauseStatus",
+    "lblPlayerTitle",
+    "lblQuality",
+    "lblQualityHint",
+    "lblRecordAction",
+    "lblRecordDir",
+    "lblRecordings",
+    "lblScreens",
+    "lblScreensCount",
+    "lblScreensMeta",
+    "lblSetTitle",
+    "lblSize",
+    "lblSpeakersCount",
+    "lblSpeakersTitle",
+    "lblStatus",
+    "lblTheme",
+    "lblTimer",
+    "lblTimerMs",
+    "lblTitle",
+    "lblTrack",
+    "lblVersion",
+    "lnCard",
+    "lnLegend",
+    "lnSetHead",
+    "lnSources",
+    "lnSourcesEdge",
+    "lyBody",
+    "lyButtons",
+    "lyCardHeader",
+    "lyDisplays",
+    "lyDisplaysTitle",
+    "lyHead",
+    "lyLegend",
+    "lyLegendTitle",
+    "lyLibContent",
+    "lyLibHeader",
+    "lyLibTools",
+    "lyLibrary",
+    "lyLine",
+    "lyMics",
+    "lyMicsTitle",
+    "lyRecord",
+    "lyRecordDir",
+    "lyReplayText",
+    "lyRow",
+    "lySources",
+    "lySpeakers",
+    "lySpeakersTitle",
+    "lyTimer",
+    "mcCard",
+    "miRecDelete",
+    "miRecOpen",
+    "miRecReveal",
+    "miRecSep",
+    "mtrLevel",
+    "pmLibRecording",
+    "pnlLegend",
+    "pnlPause",
+    "pnlPlayer",
+    "pnlPlayerHead",
+    "pnlRecordCard",
+    "pnlRecordings",
+    "pnlRow",
+    "pnlSettings",
+    "pnlSources",
+    "scrDisplays",
+    "scrRecordings",
+    "scrSources",
+    "shpLine",
+    "shpStripe",
+    "shpTrack",
+    "swOn",
+    "tstMain",
+    "vidPlayer"
+  ]
+}

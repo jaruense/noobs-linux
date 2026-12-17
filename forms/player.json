@@ -1,0 +1,29 @@
+{
+  "aylis": 1,
+  "root": {
+    "class": "Form",
+    "name": "frmPlayer",
+    "caption": "NoOBS — Player",
+    "width": 1280,
+    "height": 760,
+    "on_close": "player_close",
+    "children": [
+      {
+        "class": "Panel",
+        "name": "pnlPlayer",
+        "align": "client",
+        "style": "player",
+        "children": [
+          {
+            "class": "Panel", "name": "pnlPlayerHead", "height": 52, "align": "top", "padding": [16, 10, 16, 10], "style": "pl_head",
+            "children": [
+              { "class": "Button", "name": "btnReveal", "text": "Mostrar na pasta", "width": 140, "align": "right", "style": "s", "on_click": "reveal_click" },
+              { "class": "Label", "name": "lblPlayerTitle", "align": "client", "style": "pl_title" }
+            ]
+          },
+          { "class": "VideoPlayer", "name": "vidPlayer", "align": "client", "keyboard_controls": true, "on_error": "player_error" }
+        ]
+      }
+    ]
+  }
+}

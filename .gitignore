@@ -1,0 +1,14 @@
+# A compilação do Rust.
+rust/target/
+target/
+
+# O runtime de desenvolvimento e o que o publish do Aylis gera.
+runtime/
+dist/
+
+# Estado local da IDE do Aylis (o link para o SDK, marcadores, abas abertas).
+.aylis/*
+!.aylis/app-icon.ico
+
+# Configurações locais do Claude Code.
+.claude/

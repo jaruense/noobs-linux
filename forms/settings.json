@@ -1,0 +1,53 @@
+{
+  "aylis": 1,
+  "root": {
+    "class": "Form",
+    "name": "frmSettings",
+    "caption": "NoOBS — Configurações",
+    "width": 620,
+    "height": 470,
+    "on_show": "settings_show",
+    "children": [
+      {
+        "class": "Panel",
+        "name": "pnlSettings",
+        "style": "column",
+        "align": "client",
+        "padding": [24, 18, 24, 18],
+        "children": [
+          { "class": "Label", "name": "lblSetTitle", "style": "s_title", "align": "top", "height": 28, "text": "Configurações" },
+          { "class": "Rectangle", "name": "lnSetHead", "style": "sep", "align": "top", "height": 1, "margins": [0, 8, 0, 14] },
+
+          { "class": "Label", "name": "lblRecordDir", "text": "Pasta das gravações", "height": 17, "align": "top", "style": "s_label" },
+          {
+            "class": "Layout", "name": "lyRecordDir", "height": 33, "align": "top", "margins": [0, 6, 0, 0],
+            "children": [
+              { "class": "Button", "name": "btnRecordDir", "text": "Procurar...", "width": 100, "align": "right", "margins": [8, 0, 0, 0], "style": "s", "on_click": "record_dir_click" },
+              { "class": "Edit", "name": "edtRecordDir", "align": "client", "margins": [0, 0.5] }
+            ]
+          },
+          { "class": "OpenDialog", "name": "dlgRecordDir", "kind": "folder", "title": "Pasta das gravações" },
+
+          { "class": "Label", "name": "lblQuality", "text": "Qualidade", "height": 17, "align": "top", "margins": [0, 16, 0, 0], "style": "s_label" },
+          { "class": "ComboBox", "name": "cbQuality", "align": "top", "height": 33, "margins": [0, 6, 0, 0], "items": "Alta (arquivos maiores)\nMédia (recomendada)\nEconômica (arquivos menores)" },
+          { "class": "Label", "name": "lblQualityHint", "text": "Grava por qualidade, não por taxa fixa: tela parada quase não ocupa espaço.", "height": 16, "align": "top", "margins": [0, 6, 0, 0], "style": "s_hint" },
+
+          { "class": "Label", "name": "lblFps", "text": "Quadros por segundo", "height": 17, "align": "top", "margins": [0, 16, 0, 0], "style": "s_label" },
+          { "class": "ComboBox", "name": "cbFps", "align": "top", "height": 33, "margins": [0, 6, 0, 0], "items": "30\n60" },
+
+          { "class": "Label", "name": "lblTheme", "text": "Tema", "height": 17, "align": "top", "margins": [0, 16, 0, 0], "style": "s_label" },
+          { "class": "ComboBox", "name": "cbTheme", "align": "top", "height": 33, "margins": [0, 6, 0, 0], "items": "Escuro\nClaro" },
+
+          {
+            "class": "Layout", "name": "lyButtons", "height": 34, "align": "bottom",
+            "children": [
+              { "class": "Button", "name": "btnSave", "text": "Salvar", "width": 110, "align": "right", "margins": [8, 0, 0, 0], "style": "s", "on_click": "save_click" },
+              { "class": "Button", "name": "btnCancel", "text": "Cancelar", "width": 110, "align": "right", "style": "s", "on_click": "cancel_click" },
+              { "class": "Label", "name": "lblVersion", "align": "client", "style": "s_hint" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
