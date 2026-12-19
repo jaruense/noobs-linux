@@ -6,7 +6,8 @@ temas e visual; o motor de captura foi reescrito para Linux.
 
 ## O que já faz (versão 0.1)
 
-- **Grava a tela inteira do X11**: todos os monitores num arquivo só, na posição real.
+- **Escolhe as telas**: clique em cada monitor em "Telas" para ligar ou desligar (com
+  prévia ao vivo). As ligadas entram num arquivo só, na posição real.
 - **Cada microfone e saída na própria faixa**: com dois ou mais dispositivos, a faixa 1 é a
   mistura de todos e as outras ficam isoladas, uma por dispositivo, com o nome dele (abre no
   DaVinci/Premiere/Kdenlive com as faixas nomeadas). Saídas são gravadas pelo *monitor* do
@@ -58,6 +59,16 @@ cargo run --release
 Ou abra `NoOBS.aylisproj` na IDE do Aylis (forms em `forms/`, temas em `themes/`, código em
 `rust/src/`) e use Compilar/Executar. Depois de mudar um form, a IDE (ou
 `aylis-tool generate NoOBS.aylisproj`) refaz `rust/generated/`.
+
+## Pacote .deb
+
+```bash
+cd rust && cargo build --release
+packaging/build-deb.sh rust/target/release/noobs-linux 0.1.1 dist
+```
+
+O script calcula a glibc mínima pelo binário. Para um pacote que rode do Debian 12 / Ubuntu
+22.04 em diante, compile contra um sysroot com glibc 2.35 e a libstdc++ do GCC 11/12.
 
 ## Testes
 

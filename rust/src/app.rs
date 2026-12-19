@@ -60,6 +60,8 @@ struct Estado {
     biblioteca: Vec<Item>,
     duracoes: HashMap<PathBuf, f64>,
     miniaturas: HashMap<PathBuf, Image>,
+    /// A prévia de cada tela (pelo nome do monitor).
+    previas: HashMap<String, Image>,
     cards: HashMap<PathBuf, MediaCardH>,
     selecao: Vec<PathBuf>,
     busca: String,
@@ -134,6 +136,8 @@ pub fn iniciar(ui: &mut Ui) {
     recuperar(ui);
     carregar_biblioteca(ui);
     agendar_tick(ui);
+    atualizar_previas(ui);
+    agendar_previas(ui);
 }
 
 pub fn aplicar_tema(ui: &mut Ui, tema: &str) {
@@ -228,23 +232,124 @@ fn atualizar_telas(ui: &mut Ui) {
         f.lblScreensCount.set_text(ui, "0");
         return;
     };
+    let (desligadas, locked) = with(|s| (s.cfg.telas_desligadas.clone(), s.fase != Fase::Parado));
+    let imagens = with(|s| s.previas.clone());
     let screens: Vec<ScreenItem> = area
         .monitores
         .iter()
-        .enumerate()
-        .map(|(i, m)| ScreenItem { id: format!("m{i}"), name: m.nome.clone(), x: m.x, y: m.y, width: m.largura as i32, height: m.altura as i32, enabled: true, camera: false, image: None })
+        .map(|m| ScreenItem {
+            id: m.nome.clone(),
+            name: m.nome.clone(),
+            x: m.x,
+            y: m.y,
+            width: m.largura as i32,
+            height: m.altura as i32,
+            enabled: !desligadas.contains(&m.nome),
+            camera: false,
+            image: imagens.get(&m.nome).cloned(),
+        })
         .collect();
-    let locked = with(|s| s.fase != Fase::Parado);
     if let Some(l) = ui.get_mut::<ScreenLayout>(f.scrDisplays.id) {
         l.set_screens(screens);
-        l.locked = true || locked;
+        l.locked = locked;
     }
-    let (_, _, w, h) = area.caixa();
-    let n = area.monitores.len();
-    f.lblScreensCount.set_text(ui, format!("{n} / {n}"));
-    f.lblScreensMeta.set_text(ui, format!("{w}×{h}"));
-    f.lblScreensMeta.set_hint(ui, "No X11 todos os monitores entram no mesmo arquivo, lado a lado, na posição real.");
+    render_contagem_telas(ui);
     ui.invalidate();
+}
+
+/// As telas marcadas (as que entram na gravação), na ordem da esquerda para a direita.
+fn telas_marcadas(s: &Estado) -> Option<Area> {
+    let mut a = s.area.clone()?;
+    a.monitores.retain(|m| !s.cfg.telas_desligadas.contains(&m.nome));
+    Some(a)
+}
+
+fn render_contagem_telas(ui: &mut Ui) {
+    let Some(f) = frm(ui) else { return };
+    let (total, marcadas) = with(|s| (s.area.as_ref().map_or(0, |a| a.monitores.len()), telas_marcadas(s)));
+    let n = marcadas.as_ref().map_or(0, |a| a.monitores.len());
+    f.lblScreensCount.set_text(ui, format!("{n} / {total}"));
+    match marcadas.filter(|a| !a.monitores.is_empty()) {
+        Some(a) => {
+            let (_, _, w, h) = a.caixa();
+            f.lblScreensMeta.set_text(ui, format!("{w}×{h}"));
+            f.lblScreensMeta.set_hint(ui, "Clique numa tela para ligar ou desligar. As telas ligadas entram no mesmo arquivo, na posição real.");
+        }
+        None => {
+            f.lblScreensMeta.set_text(ui, "nenhuma tela");
+            f.lblScreensMeta.set_hint(ui, "Ligue ao menos uma tela para gravar.");
+        }
+    }
+}
+
+/// Clicou numa tela: liga ou desliga (fica guardado nas opções).
+pub fn tela_mudou(ui: &mut Ui, sender: ComponentId, args: &EventArgs) {
+    let EventArgs::Text(id) = args else { return };
+    if with(|s| s.fase != Fase::Parado) {
+        return;
+    }
+    let on = ui.get::<ScreenLayout>(sender).is_some_and(|l| l.is_enabled(id));
+    with(|s| {
+        s.cfg.telas_desligadas.retain(|n| n != id);
+        if !on {
+            s.cfg.telas_desligadas.push(id.clone());
+        }
+        config::salvar(&s.cfg);
+    });
+    render_contagem_telas(ui);
+}
+
+/// A prévia de cada tela: um quadro da tela do X em 1/8 do tamanho, recortado por
+/// monitor. Atualiza a cada 3 s com a janela parada (gravando, não: a prévia gastaria CPU
+/// da gravação).
+fn agendar_previas(ui: &mut Ui) {
+    ui.set_timeout(3000, |ui| {
+        if with(|s| s.fase == Fase::Parado) {
+            atualizar_previas(ui);
+        }
+        agendar_previas(ui);
+    });
+}
+
+fn atualizar_previas(ui: &mut Ui) {
+    let Some(area) = with(|s| s.area.clone()) else { return };
+    let poster = ui.poster();
+    std::thread::spawn(move || {
+        let (sw, sh) = ((area.largura / 8).max(1), (area.altura / 8).max(1));
+        let Ok(out) = std::process::Command::new("ffmpeg")
+            .args(["-hide_banner", "-loglevel", "error", "-f", "x11grab", "-draw_mouse", "0", "-i", &area.display, "-frames:v", "1"])
+            .args(["-vf", &format!("scale={sw}:{sh}"), "-f", "rawvideo", "-pix_fmt", "rgba", "-"])
+            .output()
+        else {
+            return;
+        };
+        if out.stdout.len() != (sw * sh * 4) as usize {
+            return;
+        }
+        let mut previas = HashMap::new();
+        for m in &area.monitores {
+            let x0 = (m.x.max(0) as u32 / 8).min(sw - 1);
+            let y0 = (m.y.max(0) as u32 / 8).min(sh - 1);
+            let w = (m.largura / 8).clamp(1, sw - x0);
+            let h = (m.altura / 8).clamp(1, sh - y0);
+            let mut rgba = Vec::with_capacity((w * h * 4) as usize);
+            for y in y0..y0 + h {
+                let i = ((y * sw + x0) * 4) as usize;
+                rgba.extend_from_slice(&out.stdout[i..i + (w * 4) as usize]);
+            }
+            previas.insert(m.nome.clone(), Image::rgba(w, h, rgba));
+        }
+        poster.post(move |ui| {
+            let Some(f) = frm(ui) else { return };
+            if let Some(l) = ui.get_mut::<ScreenLayout>(f.scrDisplays.id) {
+                for (id, img) in &previas {
+                    l.set_image(id, Some(img.clone()));
+                }
+            }
+            with(|s| s.previas = previas);
+            ui.damage(f.scrDisplays.id);
+        });
+    });
 }
 
 // ---------------------------------------------------------------------------
@@ -440,6 +545,10 @@ fn render_gravacao(ui: &mut Ui) {
     f.btnRecord.set_finalizing(ui, fase == Fase::Ocupado);
     f.btnRecord.set_enabled(ui, fase != Fase::Ocupado && with(|s| s.area.is_some()));
     let ativo = matches!(fase, Fase::Gravando | Fase::Pausado);
+    if let Some(l) = ui.get_mut::<ScreenLayout>(f.scrDisplays.id) {
+        l.locked = fase != Fase::Parado;
+    }
+    f.scrDisplays.set_opacity(ui, if fase == Fase::Parado { 1.0 } else { 0.6 });
     f.pnlPause.set_visible(ui, ativo);
     f.lnCard.set_visible(ui, ativo);
     f.pnlRecordCard.set_height(ui, if ativo { 286.0 } else { 286.0 - 49.0 });
@@ -464,7 +573,11 @@ pub fn gravar_ou_parar(ui: &mut Ui) {
 fn iniciar_gravacao(ui: &mut Ui) {
     // As telas podem ter mudado (um monitor plugado) desde que a janela abriu.
     atualizar_telas(ui);
-    let Some(area) = with(|s| s.area.clone()) else { return };
+    let Some(area) = with(|s| telas_marcadas(s)) else { return };
+    if area.monitores.is_empty() {
+        toast(ui, "Nenhuma tela ligada", "Clique numa tela em \"Telas\" para ligar ao menos uma.", ToastKind::Warning);
+        return;
+    }
     let cfg = with(|s| gravador::Config {
         pasta: s.cfg.pasta.clone(),
         area,

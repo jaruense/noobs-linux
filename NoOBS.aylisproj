@@ -250,7 +250,7 @@
   ],
   "publish": {
     "app_name": "NoOBS",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "icon": "assets/images/icon.png",
     "publisher": "jaruense"
   }

@@ -477,7 +477,8 @@
                       8,
                       0,
                       0
-                    ]
+                    ],
+                    "on_change": "display_change"
                   }
                 ]
               },

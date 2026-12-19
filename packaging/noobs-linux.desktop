@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NoOBS
+GenericName=Gravador de tela
+Comment=Grava a tela com cada microfone e saída na própria faixa
+Exec=noobs-linux
+Icon=noobs-linux
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+Keywords=gravar;tela;screen;recorder;captura;
+StartupWMClass=noobs-linux

@@ -37,6 +37,7 @@ pub fn register(ui: &mut Ui) {
     ui.register_handler("frmMain.settings_click", aylis::prelude::instances::form_handler(FrmMain::settings_click));
     ui.register_handler("frmMain.record_click", aylis::prelude::instances::form_handler(FrmMain::record_click));
     ui.register_handler("frmMain.pause_click", aylis::prelude::instances::form_handler(FrmMain::pause_click));
+    ui.register_handler("frmMain.display_change", aylis::prelude::instances::form_handler(FrmMain::display_change));
     ui.register_handler("frmMain.library_resize", aylis::prelude::instances::form_handler(FrmMain::library_resize));
     ui.register_handler("frmMain.library_search", aylis::prelude::instances::form_handler(FrmMain::library_search));
     ui.register_handler("frmMain.library_open_dir", aylis::prelude::instances::form_handler(FrmMain::library_open_dir));

@@ -60,7 +60,9 @@ pub fn ler() -> Result<Area, String> {
     if area.monitores.is_empty() {
         area.monitores.push(Monitor { nome: "Tela".to_owned(), x: 0, y: 0, largura: area.largura, altura: area.altura, principal: true });
     }
-    area.monitores.sort_by_key(|m| (m.x, m.y));
+    // A menor primeiro: com telas sobrepostas (um projetor espelhando parte da tela), o
+    // clique no seletor cai na menor, que dá para ligar e desligar.
+    area.monitores.sort_by_key(|m| (u64::from(m.largura) * u64::from(m.altura), m.x, m.y));
     Ok(area)
 }
 

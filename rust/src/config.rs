@@ -19,11 +19,13 @@ pub struct Config {
     pub ligados: Option<Vec<String>>,
     /// `escuro` ou `claro`.
     pub tema: String,
+    /// Os monitores que ficam fora da gravação (pelo nome do RandR, como `HDMI-1`).
+    pub telas_desligadas: Vec<String>,
 }
 
 impl Default for Config {
     fn default() -> Self {
-        Config { pasta: pasta_videos().join("NoOBS"), fps: 30, qualidade: "media".into(), ligados: None, tema: "escuro".into() }
+        Config { pasta: pasta_videos().join("NoOBS"), fps: 30, qualidade: "media".into(), ligados: None, tema: "escuro".into(), telas_desligadas: Vec::new() }
     }
 }
 

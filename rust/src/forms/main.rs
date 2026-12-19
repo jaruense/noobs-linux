@@ -38,6 +38,11 @@ impl FrmMain {
         app::pausar(ui);
     }
 
+    /// Clicou numa tela em "Telas": liga ou desliga.
+    pub fn display_change(&mut self, ui: &mut Ui, sender: ComponentId, args: &EventArgs) {
+        app::tela_mudou(ui, sender, args);
+    }
+
     pub fn library_resize(&mut self, ui: &mut Ui, sender: crate::generated::Layout) {
         let _ = sender;
         app::redimensionou(ui);

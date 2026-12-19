@@ -1,6 +1,6 @@
 [package]
 name = "noobs-linux"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "NoOBS para Linux: gravador de tela (X11 + PulseAudio/PipeWire + FFmpeg) com interface no Aylis"
 license = "MIT"

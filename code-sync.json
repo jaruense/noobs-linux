@@ -1,6 +1,7 @@
 {
   "revisions": {
     "frmMain.close_query": 2,
+    "frmMain.display_change": 1,
     "frmMain.library_delete": 1,
     "frmMain.library_menu": 1,
     "frmMain.library_open_dir": 1,
@@ -12,7 +13,7 @@
     "frmMain.settings_click": 1,
     "frmPlayer.player_close": 1,
     "frmPlayer.player_error": 1,
-    "frmPlayer.reveal_click": 1,
+    "frmPlayer.reveal_click": 2,
     "frmSettings.cancel_click": 1,
     "frmSettings.record_dir_click": 1,
     "frmSettings.save_click": 1,
@@ -34,6 +35,7 @@
         "frmMain/miRecOpen.on_click": "library_menu",
         "frmMain/miRecReveal.on_click": "library_menu",
         "frmMain/pnlPause.on_click": "pause_click",
+        "frmMain/scrDisplays.on_change": "display_change",
         "frmPlayer/btnReveal.on_click": "reveal_click",
         "frmPlayer/frmPlayer.on_close": "player_close",
         "frmPlayer/vidPlayer.on_error": "player_error",
@@ -46,6 +48,10 @@
         "frmMain.close_query": {
           "hash": "v2:29a1b9c7d23b7336",
           "seen": 2
+        },
+        "frmMain.display_change": {
+          "hash": "v2:acc2b14596c34b37",
+          "seen": 1
         },
         "frmMain.library_delete": {
           "hash": "v2:c1490083f6e56a93",
@@ -92,8 +98,8 @@
           "seen": 1
         },
         "frmPlayer.reveal_click": {
-          "hash": "v2:b9704ba57441fd39",
-          "seen": 1
+          "hash": "v2:b1b157301ce3a038",
+          "seen": 2
         },
         "frmSettings.cancel_click": {
           "hash": "v2:9242bc3184a418e6",
