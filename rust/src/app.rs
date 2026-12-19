@@ -98,8 +98,12 @@ pub fn toast(ui: &mut Ui, titulo: &str, msg: &str, kind: ToastKind) {
     }
 }
 
-fn abrir_externo(alvo: &std::path::Path) {
-    let _ = std::process::Command::new("xdg-open").arg(alvo).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).spawn();
+/// Abre a pasta (ou o arquivo) no programa padrão pelo `AppLink` do Aylis, como no NoOBS do
+/// Windows (no Linux, o `xdg-open`).
+fn abrir_externo(ui: &mut Ui, alvo: &std::path::Path) {
+    if let Err(e) = AppLink::open_url(ui, &alvo.to_string_lossy()) {
+        toast(ui, "Não deu para abrir", &e, ToastKind::Error);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -835,7 +839,7 @@ pub fn menu(ui: &mut Ui, item: ComponentId) {
     if item == f.miRecOpen.id {
         crate::player::abrir(ui, &p);
     } else if item == f.miRecReveal.id {
-        mostrar_na_pasta(&p);
+        mostrar_na_pasta(ui, &p);
     } else if item == f.miRecDelete.id {
         let alvos = with(|s| if s.selecao.contains(&p) { s.selecao.clone() } else { vec![p.clone()] });
         excluir(ui, alvos);
@@ -844,7 +848,7 @@ pub fn menu(ui: &mut Ui, item: ComponentId) {
 
 /// Abre o gerenciador de arquivos com o arquivo marcado (pelo D-Bus do FileManager1, que o
 /// Nautilus, o Dolphin, o Nemo e o Thunar atendem); sem ele, abre a pasta.
-pub fn mostrar_na_pasta(p: &std::path::Path) {
+pub fn mostrar_na_pasta(ui: &mut Ui, p: &std::path::Path) {
     let uri = format!("file://{}", p.display());
     let ok = std::process::Command::new("dbus-send")
         .args(["--session", "--dest=org.freedesktop.FileManager1", "--type=method_call", "/org/freedesktop/FileManager1", "org.freedesktop.FileManager1.ShowItems"])
@@ -855,7 +859,7 @@ pub fn mostrar_na_pasta(p: &std::path::Path) {
         .unwrap_or(false);
     if !ok {
         if let Some(pai) = p.parent() {
-            abrir_externo(pai);
+            abrir_externo(ui, pai);
         }
     }
 }
@@ -866,7 +870,7 @@ pub fn abrir_pasta(ui: &mut Ui) {
         toast(ui, "Não deu para abrir a pasta", &e.to_string(), ToastKind::Error);
         return;
     }
-    abrir_externo(&pasta);
+    abrir_externo(ui, &pasta);
 }
 
 pub fn excluir_selecionadas(ui: &mut Ui) {

@@ -16,9 +16,9 @@ impl FrmPlayer {
     }
 
     pub fn reveal_click(&mut self, ui: &mut Ui, sender: crate::generated::Button) {
-        let _ = (ui, sender);
+        let _ = sender;
         if let Some(p) = crate::player::atual() {
-            crate::app::mostrar_na_pasta(&p);
+            crate::app::mostrar_na_pasta(ui, &p);
         }
     }
 

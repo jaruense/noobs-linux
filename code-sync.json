@@ -1,6 +1,22 @@
 {
   "revisions": {
-    "frmMain.close_query": 1
+    "frmMain.close_query": 2,
+    "frmMain.library_delete": 1,
+    "frmMain.library_menu": 1,
+    "frmMain.library_open_dir": 1,
+    "frmMain.library_resize": 1,
+    "frmMain.library_search": 1,
+    "frmMain.main_window_created": 1,
+    "frmMain.pause_click": 1,
+    "frmMain.record_click": 1,
+    "frmMain.settings_click": 1,
+    "frmPlayer.player_close": 1,
+    "frmPlayer.player_error": 1,
+    "frmPlayer.reveal_click": 1,
+    "frmSettings.cancel_click": 1,
+    "frmSettings.record_dir_click": 1,
+    "frmSettings.save_click": 1,
+    "frmSettings.settings_show": 1
   },
   "languages": {
     "rust": {
@@ -28,72 +44,72 @@
       },
       "handlers": {
         "frmMain.close_query": {
-          "hash": "v2:714d1d87248c09d6",
-          "seen": 1
+          "hash": "v2:29a1b9c7d23b7336",
+          "seen": 2
         },
         "frmMain.library_delete": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:c1490083f6e56a93",
+          "seen": 1
         },
         "frmMain.library_menu": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:8b92998b195f656f",
+          "seen": 1
         },
         "frmMain.library_open_dir": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:542322481eb23d39",
+          "seen": 1
         },
         "frmMain.library_resize": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:93b87da9cc93725c",
+          "seen": 1
         },
         "frmMain.library_search": {
-          "hash": "v2:5ce21ce49b938ae4",
-          "seen": 0
+          "hash": "v2:a67bc93e171c991a",
+          "seen": 1
         },
         "frmMain.main_window_created": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:1b9885606055e2ca",
+          "seen": 1
         },
         "frmMain.pause_click": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:3ca3647bea93b4ff",
+          "seen": 1
         },
         "frmMain.record_click": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:e263779552fd0d7a",
+          "seen": 1
         },
         "frmMain.settings_click": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:5a0e6e97c58f2704",
+          "seen": 1
         },
         "frmPlayer.player_close": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:d78cd8b5a7304b0a",
+          "seen": 1
         },
         "frmPlayer.player_error": {
-          "hash": "v2:5ce21ce49b938ae4",
-          "seen": 0
+          "hash": "v2:7fa15767740e4316",
+          "seen": 1
         },
         "frmPlayer.reveal_click": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:b9704ba57441fd39",
+          "seen": 1
         },
         "frmSettings.cancel_click": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:9242bc3184a418e6",
+          "seen": 1
         },
         "frmSettings.record_dir_click": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:5e8bf0a158212630",
+          "seen": 1
         },
         "frmSettings.save_click": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:50c3e313b5f65709",
+          "seen": 1
         },
         "frmSettings.settings_show": {
-          "hash": "v2:bb34aa548afcaeb1",
-          "seen": 0
+          "hash": "v2:b430f29deaff9642",
+          "seen": 1
         }
       }
     }
